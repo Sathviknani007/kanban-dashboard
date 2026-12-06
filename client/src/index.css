@@ -1,0 +1,340 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-bg: #0b0f14;
+  --nav-bg: rgba(11, 15, 20, 0.82);
+
+  --surface-primary: #111923;
+  --surface-secondary: rgba(255, 255, 255, 0.04);
+  --surface-tertiary: rgba(255, 255, 255, 0.07);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-color: rgba(255, 255, 255, 0.09);
+
+  --accent-color: #2dd4bf;
+  --accent-secondary: #e879f9;
+
+  --grid-color: rgba(255, 255, 255, 0.035);
+  --glass-bg: rgba(20, 28, 38, 0.72);
+
+  --scrollbar-thumb: rgba(148, 163, 184, 0.25);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --app-bg: #f5f7fb;
+  --nav-bg: rgba(255, 255, 255, 0.86);
+
+  --surface-primary: #ffffff;
+  --surface-secondary: rgba(15, 23, 42, 0.035);
+  --surface-tertiary: rgba(15, 23, 42, 0.07);
+
+  --text-primary: #172033;
+  --text-secondary: #526078;
+  --text-muted: #78869c;
+
+  --border-color: rgba(15, 23, 42, 0.11);
+
+  --accent-color: #0d9488;
+  --accent-secondary: #c026d3;
+
+  --grid-color: rgba(15, 23, 42, 0.045);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+
+  --scrollbar-thumb: rgba(71, 85, 105, 0.3);
+}
+
+/* =========================================
+   BASE STYLES
+========================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--app-bg);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition:
+      background-color 250ms ease,
+      color 250ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.25);
+  }
+}
+
+/* =========================================
+   NEBULA BACKGROUND
+========================================= */
+
+.nebula-aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--app-bg);
+  transition: background-color 250ms ease;
+}
+
+.nebula-blob-teal {
+  position: absolute;
+  top: -12%;
+  left: -8%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(45, 212, 191, 0.15) 0%,
+    rgba(45, 212, 191, 0.04) 55%,
+    transparent 75%
+  );
+  filter: blur(110px);
+}
+
+.nebula-blob-magenta {
+  position: absolute;
+  bottom: -14%;
+  right: -10%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 720px;
+  max-height: 720px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 121, 249, 0.13) 0%,
+    rgba(232, 121, 249, 0.04) 55%,
+    transparent 75%
+  );
+  filter: blur(115px);
+}
+
+.nebula-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 35%,
+    #000 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 35%,
+    #000 30%,
+    transparent 100%
+  );
+}
+
+/* =========================================
+   BRAND HELPERS
+========================================= */
+
+.nebula-gradient-btn {
+  background: linear-gradient(135deg, #2dd4bf, #e879f9);
+  color: #0b0f14;
+}
+
+.nebula-gradient-btn:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 24px -4px rgba(45, 212, 191, 0.4),
+    0 0 24px -6px rgba(232, 121, 249, 0.35);
+}
+
+.nebula-gradient-avatar {
+  background: linear-gradient(135deg, #2dd4bf, #e879f9);
+  color: #0b0f14;
+}
+
+.nebula-gradient-heading {
+  background: linear-gradient(
+    100deg,
+    #2dd4bf 0%,
+    #7fe6dd 40%,
+    #e879f9 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================
+   GLASS PANELS
+========================================= */
+
+.nebula-glass-panel {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-color);
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.nebula-chip-control {
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border-color);
+}
+
+/* =========================================
+   RICH TEXT
+========================================= */
+
+.rich-text-content p {
+  margin-bottom: 0.4rem;
+}
+
+.rich-text-content ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.rich-text-content ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.rich-text-content code {
+  background-color: rgba(45, 212, 191, 0.12);
+  color: #0d9488;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+}
+
+.rich-text-content a {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* =========================================
+   MODAL ANIMATION
+========================================= */
+
+@keyframes nebulaModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nebula-modal-enter {
+  animation: nebulaModalIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =========================================
+   PAGE ANIMATION
+========================================= */
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 400ms ease both;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
